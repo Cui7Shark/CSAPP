@@ -21,17 +21,12 @@ void show_pointer(void *x)
 {
 	show_bytes((byte_pointer) &x, sizeof(void *));
 }
-typedef int T;
-void f(void)
-{
-	char T; // 允许：局部变量 T 遮蔽了类型别名
-	T = 'x';
-}
 
 int main()
 {
-	f();
-	int num_int = 12345;
-	show_int(num_int);
+	int val = 0x87654321;
+	byte_pointer valp = (byte_pointer) &val;
+	show_bytes(valp, 2);
+
 	return 0;
 }
